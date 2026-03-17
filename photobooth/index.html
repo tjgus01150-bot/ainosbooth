@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>AINOSBOOTH</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Instrument+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <section class="entrance-screen" id="entranceScreen">
+        <div class="booth-entrance">
+          <div class="booth-marquee-lamp booth-marquee-lamp--left"></div>
+          <div class="booth-marquee-lamp booth-marquee-lamp--right"></div>
+          <div class="booth-sign">AINOSBOOTH</div>
+          <div class="booth-lower">
+            <div class="booth-poster">
+              <p class="booth-poster__title">AINOSBOOTH</p>
+              <p class="booth-poster__copy">CLICK THE CURTAIN<br />AND STEP INSIDE</p>
+              <div class="booth-poster__grid">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+            </div>
+            <button class="curtain-door" id="curtainButton" type="button" aria-label="커튼 열기">
+              <span class="curtain-track"></span>
+              <span class="curtain-seat"></span>
+              <span class="curtain curtain--left"></span>
+              <span class="curtain curtain--right"></span>
+              <span class="curtain-copy">ENTER</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="setup-screen hidden" id="setupScreen">
+        <div class="setup-shell">
+          <div class="setup-console">
+            <div class="setup-console__lamp"></div>
+            <div class="setup-console__camera"></div>
+            <div class="setup-console__led"></div>
+            <div class="setup-monitor">
+              <header class="setup-header">
+                <p class="setup-brand">AINOSBOOTH</p>
+                <p class="setup-subtitle">WEB PHOTO STUDIO</p>
+              </header>
+
+              <div class="setup-group">
+                <p class="setup-group__label">01 — FRAME LAYOUT</p>
+                <div class="setup-layout-options" id="layoutOptions">
+                  <button class="setup-layout-card is-active" data-layout="basic-4" type="button">
+                    <span class="setup-layout-card__preview setup-layout-card__preview--basic4"></span>
+                    <span class="setup-layout-card__title">basic 4-cut</span>
+                  </button>
+                  <button class="setup-layout-card" data-layout="basic-6" type="button">
+                    <span class="setup-layout-card__preview setup-layout-card__preview--basic6"></span>
+                    <span class="setup-layout-card__title">basic 6-cut</span>
+                  </button>
+                  <button class="setup-layout-card" data-layout="film-3" type="button">
+                    <span class="setup-layout-card__preview setup-layout-card__preview--film3"></span>
+                    <span class="setup-layout-card__title">film 3-cut</span>
+                  </button>
+                  <button class="setup-layout-card" data-layout="wide-4" type="button">
+                    <span class="setup-layout-card__preview setup-layout-card__preview--wide4"></span>
+                    <span class="setup-layout-card__title">wide 4-cut</span>
+                  </button>
+                </div>
+              </div>
+
+              <button class="setup-start" id="goToBoothButton" type="button">NEXT → START SHOOTING</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="studio-screen hidden" id="studioScreen">
+        <main class="studio-board">
+          <header class="board-header">
+            <div>
+              <p class="board-brand">AINOSBOOTH</p>
+              <p class="board-subtitle">WEB PHOTO STUDIO</p>
+            </div>
+            <div class="board-meta">
+              <button class="board-back" id="backToSetupButton" type="button">LAYOUT</button>
+              <div class="timer-pill">
+                <span class="timer-pill__icon">◷</span>
+                <span>03 SEC</span>
+              </div>
+            </div>
+          </header>
+
+          <section class="board-stage">
+            <section class="camera-panel">
+              <div class="camera-shell">
+                <div class="camera-shell__lamp"></div>
+                <div class="camera-shell__lens"></div>
+                <div class="camera-shell__top">
+                  <span class="camera-shell__brand">AINOSBOOTH</span>
+                  <span class="camera-shell__count" id="shotCounter">0 / 4</span>
+                </div>
+                <div class="camera-frame">
+                  <video id="cameraFeed" playsinline muted autoplay></video>
+                  <div class="camera-countdown" id="countdown">3</div>
+                </div>
+                <div class="camera-print-slot"></div>
+                <p class="camera-hint" id="cameraHint">카메라 연결 중</p>
+              </div>
+            </section>
+
+            <aside class="result-panel">
+              <div class="result-panel__header">
+                <h1>Selected Strip</h1>
+                <p id="selectedSummary">basic 4-cut · color · 3초</p>
+              </div>
+              <canvas id="resultCanvas" width="1080" height="1920" aria-label="photo strip result"></canvas>
+              <div class="result-actions">
+                <button class="button button--light" id="startCameraButton" type="button">카메라 다시 연결</button>
+                <button class="button button--dark" id="captureButton" type="button" disabled>촬영 시작</button>
+                <button class="button button--ghost" id="resetButton" type="button" disabled>다시 촬영</button>
+                <button class="button button--dark" id="openDownloadScreenButton" type="button" disabled>출력 확인</button>
+              </div>
+              <div class="status-box" id="statusBox">페이지가 열리면 카메라 연결을 먼저 시도합니다.</div>
+            </aside>
+          </section>
+        </main>
+      </section>
+
+      <section class="download-screen hidden" id="downloadScreen">
+        <div class="download-wall">
+          <div class="download-frame-top">AINOSBOOTH PRINT PICKUP</div>
+          <p class="download-copy">PICK YOUR PHOTOS HERE</p>
+          <div class="download-arrow">↓</div>
+          <div class="pickup-slot">
+            <div class="pickup-slot__inner">
+              <img id="downloadPreviewImage" alt="출력된 포토스트립 미리보기" />
+            </div>
+          </div>
+          <div class="download-actions">
+            <a class="button button--dark disabled" id="downloadLink" download="ainosbooth-strip.png" aria-disabled="true">이미지 저장</a>
+            <button class="button button--light" id="backToStudioButton" type="button">촬영 화면으로</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
